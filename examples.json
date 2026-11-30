@@ -1,0 +1,14 @@
+[
+  {"id":1,"name":"School Website","category":"School","files":100,"price":20000,"prompt":"Build a complete school website with home, about, admissions, student login, teacher dashboard, payment for fees, admin panel, 100 files","image":""},
+  {"id":2,"name":"Shop / E-commerce","category":"Shop","files":120,"price":24000,"prompt":"Build an online shop with product catalog, cart, checkout, Paystack payment, order tracking, admin inventory, 120 files","image":""},
+  {"id":3,"name":"Church Website","category":"Church","files":80,"price":16000,"prompt":"Build a church website with sermons, events, donation with Paystack, membership form, gallery, 80 files","image":""},
+  {"id":4,"name":"Portfolio","category":"Portfolio","files":40,"price":8000,"prompt":"Build a personal portfolio with projects, skills, contact form, dark mode, 40 files","image":""},
+  {"id":5,"name":"Hospital / Clinic","category":"Hospital","files":150,"price":30000,"prompt":"Build hospital management system with patient records, appointments, doctor login, pharmacy, billing, 150 files","image":""},
+  {"id":6,"name":"Hotel Booking","category":"Hotel","files":100,"price":20000,"prompt":"Build hotel website with room booking, calendar, payment, admin rooms management, 100 files","image":""},
+  {"id":7,"name":"Restaurant","category":"Restaurant","files":70,"price":14000,"prompt":"Build restaurant site with menu, online order, table reservation, Paystack, 70 files","image":""},
+  {"id":8,"name":"Real Estate","category":"Real Estate","files":90,"price":18000,"prompt":"Build real estate listing site with properties, search filters, agent login, inquiry forms, 90 files","image":""},
+  {"id":9,"name":"Blog / News","category":"Blog","files":60,"price":12000,"prompt":"Build a blog/news site with posts, categories, comments, admin editor, 60 files","image":""},
+  {"id":10,"name":"Gym / Fitness","category":"Gym","files":80,"price":16000,"prompt":"Build gym website with membership plans, class schedule, trainer profiles, payment, 80 files","image":""},
+  {"id":11,"name":"NGO / Charity","category":"NGO","files":70,"price":14000,"prompt":"Build NGO site with causes, donation Paystack, volunteer form, impact stories, 70 files","image":""},
+  {"id":12,"name":"Business Landing","category":"Business","files":50,"price":10000,"prompt":"Build professional business website with services, about, contact, testimonials, 50 files","image":""}
+]

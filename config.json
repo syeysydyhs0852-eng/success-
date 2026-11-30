@@ -1,0 +1,31 @@
+{
+  "siteName": "CodeForge AI",
+  "siteUrl": "https://codeforgeai.github.io/",
+  "apiBase": "https://codeforgeai-railway.up.railway.app",
+  "currency": "NGN",
+  "pricePerFile": 200,
+  "pricePerPart": 5000,
+  "fullProjectBase": 20000,
+  "prototypeFreePerDay": 1,
+  "maxFiles": 500,
+  "minFiles": 10,
+  "nigeriaOnly": true,
+  "maintenance": false,
+  "darkModeDefault": false,
+  "pidginDefault": false,
+  "whatsappNumber": "+2348012345678",
+  "whatsappMessage": "Hello CodeForge AI, I need help with my project",
+  "supportGmail": "support@codeforge.ng",
+  "ownerGmail": "owner@codeforge.ng",
+  "paystackPublicKey": "pk_live_REPLACE_WITH_REAL_PUBLIC",
+  "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.REPLACE_ANON",
+  "googleClientId": "xxxx.apps.googleusercontent.com",
+  "colors": {
+    "navy": "#0A1931",
+    "gold": "#FFC107",
+    "white": "#FFFFFF",
+    "grey": "#F5F5F5",
+    "whatsapp": "#25D366",
+    "error": "#FF3B30"
+  }
+}

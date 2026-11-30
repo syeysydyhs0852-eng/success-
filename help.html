@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Help — CodeForge AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0A1931;--gold:#FFC107;--white:#FFF;--grey:#F5F5F5;--text:#1a1a1a;--muted:#666}
+    .cf-dark{--white:#0A1931;--grey:#132743;--text:#f0f0f0;--muted:#aaa}
+    *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--white);color:var(--text);padding-bottom:90px}
+    #cf-topbar{background:#0A1931;color:#fff;position:sticky;top:0;z-index:1000}
+    .cf-top-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+    .cf-logo{color:#fff;text-decoration:none;font-weight:800;font-size:18px;display:flex;align-items:center;gap:6px}
+    .cf-logo-c{background:#FFC107;color:#0A1931;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+    .cf-nav{display:none;gap:18px}.cf-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:14px}
+    .cf-nav a.active,.cf-nav a:hover{color:#FFC107}
+    .cf-top-right{display:flex;align-items:center;gap:12px}
+    .cf-auth-btn{background:#FFC107;color:#0A1931;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}
+    .cf-menu-btn{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+    .cf-mobile-menu{flex-direction:column;background:#132743;padding:12px 16px;gap:10px}.cf-mobile-menu a{color:#fff;text-decoration:none}
+    @media(min-width:900px){.cf-nav{display:flex}.cf-menu-btn{display:none}}
+    .cf-float-wa{position:fixed;bottom:24px;left:16px;z-index:900;background:#25D366;color:#fff;padding:12px 18px;border-radius:50px;text-decoration:none;font-weight:700;font-size:14px}
+    .cf-float-fb{position:fixed;bottom:24px;right:16px;z-index:900;background:#FFC107;color:#0A1931;padding:12px 18px;border:none;border-radius:50px;font-weight:700;cursor:pointer}
+    .wrap{max-width:720px;margin:0 auto;padding:28px 16px}
+    h1{color:#0A1931;margin-bottom:20px}.cf-dark h1{color:#FFC107}
+    .faq{margin-bottom:12px;border:1px solid #eee;border-radius:12px;overflow:hidden}
+    .faq button{width:100%;text-align:left;padding:14px 16px;background:var(--grey);border:none;font-weight:600;font-size:15px;cursor:pointer;color:var(--text)}
+    .faq .a{padding:12px 16px;font-size:14px;color:var(--muted);display:none}
+    .faq.open .a{display:block}
+    .wa-big{display:block;text-align:center;background:#25D366;color:#fff;padding:16px;border-radius:12px;text-decoration:none;font-weight:700;margin:28px 0}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Help & FAQ</h1>
+    <div id="faqs"></div>
+    <a class="wa-big" id="wa-link" href="#" target="_blank">Chat on WhatsApp — Customer Care</a>
+  </div>
+  <script src="config.js"></script><script src="api.js"></script><script src="devices.js"></script><script src="app.js"></script>
+  <script>
+    document.addEventListener("cf:ready", async () => {
+      const faqs = await fetch("faq.json").then(r=>r.json());
+      document.getElementById("faqs").innerHTML = faqs.map((f,i)=>`
+        <div class="faq" id="f${i}">
+          <button onclick="document.getElementById('f${i}').classList.toggle('open')">${f.q}</button>
+          <div class="a">${f.a}</div>
+        </div>`).join("");
+      document.getElementById("wa-link").href = window.CodeForgeConfig.whatsappLink();
+    });
+  </script>
+</body>
+</html>

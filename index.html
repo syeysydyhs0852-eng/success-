@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeForge AI — Build Websites in 10 Minutes | Nigeria</title>
+  <meta name="description" content="Type a prompt, see free live prototype, pay with Paystack, download full website ZIP in 10 minutes. Nigeria only." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0A1931;
+      --gold: #FFC107;
+      --white: #FFFFFF;
+      --grey: #F5F5F5;
+      --whatsapp: #25D366;
+      --error: #FF3B30;
+      --text: #1a1a1a;
+      --muted: #666;
+    }
+    .cf-dark {
+      --white: #0A1931;
+      --grey: #132743;
+      --text: #f0f0f0;
+      --muted: #aaa;
+      --navy: #FFC107;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+    /* Top bar (injected styles reinforced) */
+    #cf-topbar {
+      background: #0A1931;
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+    .cf-top-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      gap: 12px;
+    }
+    .cf-logo {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cf-logo-c {
+      background: #FFC107;
+      color: #0A1931;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+    .cf-nav { display: none; gap: 18px; }
+    .cf-nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .cf-nav a.active, .cf-nav a:hover { color: #FFC107; border-bottom-color: #FFC107; }
+    .cf-top-right { display: flex; align-items: center; gap: 12px; }
+    .cf-auth-btn {
+      background: #FFC107;
+      color: #0A1931;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .cf-menu-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      display: block;
+    }
+    .cf-mobile-menu {
+      flex-direction: column;
+      background: #132743;
+      padding: 12px 16px;
+      gap: 10px;
+    }
+    .cf-mobile-menu a { color: #fff; text-decoration: none; padding: 8px 0; }
+    .cf-bell { color: #fff; text-decoration: none; position: relative; font-size: 18px; }
+    #cf-notif-dot {
+      position: absolute; top: -2px; right: -4px;
+      width: 8px; height: 8px; background: #FF3B30; border-radius: 50%;
+    }
+    @media (min-width: 900px) {
+      .cf-nav { display: flex; }
+      .cf-menu-btn { display: none; }
+    }
+    /* Float buttons */
+    .cf-float-wa {
+      position: fixed; bottom: 24px; left: 16px; z-index: 900;
+      background: #25D366; color: #fff; padding: 12px 18px;
+      border-radius: 50px; text-decoration: none; font-weight: 700;
+      font-size: 14px; box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+    }
+    .cf-float-fb {
+      position: fixed; bottom: 24px; right: 16px; z-index: 900;
+      background: #FFC107; color: #0A1931; padding: 12px 18px;
+      border: none; border-radius: 50px; font-weight: 700;
+      font-size: 14px; cursor: pointer; box-shadow: 0 4px 16px rgba(255,193,7,0.4);
+    }
+    /* Modal */
+    .cf-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10,25,49,0.7);
+      display: flex; align-items: center; justify-content: center; z-index: 10000; padding: 16px;
+    }
+    .cf-modal-card {
+      background: #fff; border-radius: 16px; padding: 24px; width: 100%; max-width: 400px;
+    }
+    .cf-modal-card h3 { color: #0A1931; margin-bottom: 12px; }
+    .cf-modal-card select, .cf-modal-card textarea {
+      width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;
+      font-family: inherit; margin-bottom: 10px; font-size: 14px;
+    }
+    .cf-btn-gold {
+      background: #FFC107; color: #0A1931; border: none; padding: 10px 20px;
+      border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .cf-btn-navy {
+      background: #0A1931; color: #fff; border: none; padding: 10px 20px;
+      border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    /* Page content */
+    .hero {
+      background: linear-gradient(160deg, #0A1931 0%, #132743 100%);
+      color: #fff;
+      padding: 48px 20px 56px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: #FFC107; }
+    .hero p { opacity: 0.9; max-width: 520px; margin: 0 auto 28px; font-size: 16px; }
+    .prompt-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+    .prompt-box textarea {
+      width: 100%;
+      border: none;
+      resize: none;
+      padding: 14px;
+      font-size: 15px;
+      font-family: inherit;
+      border-radius: 12px;
+      min-height: 80px;
+      color: #0A1931;
+    }
+    .prompt-box textarea:focus { outline: none; }
+    .prompt-actions {
+      display: flex;
+      gap: 8px;
+      padding: 0 8px 8px;
+      flex-wrap: wrap;
+    }
+    .prompt-actions button, .prompt-actions a {
+      flex: 1;
+      min-width: 140px;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-gold { background: #FFC107; color: #0A1931; }
+    .btn-navy { background: #0A1931; color: #fff; }
+    .section { max-width: 1100px; margin: 0 auto; padding: 48px 20px; }
+    .section h2 { font-size: 24px; color: #0A1931; margin-bottom: 8px; text-align: center; }
+    .cf-dark .section h2 { color: #FFC107; }
+    .section .sub { text-align: center; color: var(--muted); margin-bottom: 28px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--grey);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .card .num {
+      width: 36px; height: 36px; background: #0A1931; color: #FFC107;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; margin-bottom: 12px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 6px; color: #0A1931; }
+    .cf-dark .card h3 { color: #FFC107; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .price-teaser {
+      background: #0A1931;
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .price-teaser .big { font-size: 32px; font-weight: 800; color: #FFC107; }
+    .price-teaser a {
+      display: inline-block;
+      margin-top: 16px;
+      background: #FFC107;
+      color: #0A1931;
+      padding: 12px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    footer {
+      background: #0A1931;
+      color: rgba(255,255,255,0.8);
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+    footer a { color: #FFC107; text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <h1>Build Your Website<br><span>In 10 Minutes</span></h1>
+    <p>Type what you want. See a free live prototype. Pay with Paystack. Download the full ZIP. Nigeria only.</p>
+    <div class="prompt-box">
+      <textarea id="home-prompt" placeholder="Build me a school website with login, dashboard, payment, 100 files..."></textarea>
+      <div class="prompt-actions">
+        <a href="new-project.html" class="btn-gold" id="go-prototype">See Free Prototype</a>
+        <a href="new-project.html" class="btn-navy">New Project</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>How It Works</h2>
+    <p class="sub">Build. Pay. Download. Live in 10 Minutes.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>Type & Prototype</h3>
+        <p>Describe your website. Get a free live 2-page prototype in ~10 seconds built by Claude.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>Pay Securely</h3>
+        <p>Paystack — Card, Transfer, USSD, Verve. Real Nigerian banks only. Backend verifies every naira.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>Download ZIP</h3>
+        <p>Auto-cleaned, auto-corrected, tested 100/100. Upload to any host and your site is live.</p>
+      </div>
+    </div>
+    <div class="price-teaser">
+      <div>From</div>
+      <div class="big">₦200 <small style="font-size:16px;color:#ccc;">per file</small></div>
+      <div style="opacity:0.85;margin-top:6px;">100 files ≈ ₦20,000 — ready in ~10 minutes</div>
+      <a href="pricing.html">See Full Pricing</a>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <h2>Made for Nigeria</h2>
+    <p class="sub">Schools, churches, shops, portfolios, hospitals, hotels — anyone who wants a real website without coding.</p>
+  </section>
+
+  <footer>
+    <a href="terms.html">Terms</a>
+    <a href="help.html">Help</a>
+    <a href="pricing.html">Pricing</a>
+    <div style="margin-top:12px;">© 2026 CodeForge AI — Nigeria Only</div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="devices.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("go-prototype").addEventListener("click", function (e) {
+      const p = document.getElementById("home-prompt").value.trim();
+      if (p) {
+        e.preventDefault();
+        sessionStorage.setItem("cf_prompt", p);
+        location.href = "new-project.html";
+      }
+    });
+  </script>
+</body>
+</html>

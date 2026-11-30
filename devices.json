@@ -1,0 +1,7 @@
+{
+  "phone": {"minWidth":0,"maxWidth":767,"label":"Phone"},
+  "tablet": {"minWidth":768,"maxWidth":1023,"label":"Tablet"},
+  "laptop": {"minWidth":1024,"maxWidth":1439,"label":"Laptop"},
+  "desktop": {"minWidth":1440,"maxWidth":9999,"label":"Desktop"},
+  "commonModels": ["Tecno","Infinix","Samsung","iPhone","Redmi","HP","Dell","Lenovo"]
+}

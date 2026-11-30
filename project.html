@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Project — CodeForge AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0A1931;--gold:#FFC107;--white:#FFF;--grey:#F5F5F5;--text:#1a1a1a;--muted:#666}
+    .cf-dark{--white:#0A1931;--grey:#132743;--text:#f0f0f0;--muted:#aaa}
+    *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--white);color:var(--text);padding-bottom:90px}
+    #cf-topbar{background:#0A1931;color:#fff;position:sticky;top:0;z-index:1000}
+    .cf-top-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+    .cf-logo{color:#fff;text-decoration:none;font-weight:800;font-size:18px;display:flex;align-items:center;gap:6px}
+    .cf-logo-c{background:#FFC107;color:#0A1931;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+    .cf-nav{display:none;gap:18px}.cf-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:14px}
+    .cf-nav a.active,.cf-nav a:hover{color:#FFC107}
+    .cf-top-right{display:flex;align-items:center;gap:12px}
+    .cf-auth-btn{background:#FFC107;color:#0A1931;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}
+    .cf-menu-btn{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+    .cf-mobile-menu{flex-direction:column;background:#132743;padding:12px 16px;gap:10px}.cf-mobile-menu a{color:#fff;text-decoration:none}
+    @media(min-width:900px){.cf-nav{display:flex}.cf-menu-btn{display:none}}
+    .cf-float-wa{position:fixed;bottom:24px;left:16px;z-index:900;background:#25D366;color:#fff;padding:12px 18px;border-radius:50px;text-decoration:none;font-weight:700;font-size:14px}
+    .cf-float-fb{position:fixed;bottom:24px;right:16px;z-index:900;background:#FFC107;color:#0A1931;padding:12px 18px;border:none;border-radius:50px;font-weight:700;cursor:pointer}
+    .wrap{max-width:800px;margin:0 auto;padding:24px 16px}
+    h1{font-size:22px;color:#0A1931;margin-bottom:8px}.cf-dark h1{color:#FFC107}
+    .bar{height:12px;background:#ddd;border-radius:6px;margin:16px 0;overflow:hidden}
+    .bar > div{height:100%;background:#FFC107;transition:width .4s}
+    .log{background:var(--grey);border-radius:12px;padding:16px;font-size:13px;font-family:monospace;max-height:220px;overflow:auto;margin:16px 0}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .actions a,.actions button{padding:12px 20px;border-radius:10px;font-weight:700;border:none;cursor:pointer;text-decoration:none;font-size:14px}
+    .btn-green{background:#25D366;color:#fff}.btn-navy{background:#0A1931;color:#fff}.btn-gold{background:#FFC107;color:#0A1931}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 id="title">Project</h1>
+    <div class="meta" id="meta"></div>
+    <div class="bar"><div id="prog" style="width:0%"></div></div>
+    <div class="log" id="log">Waiting for updates…</div>
+    <div class="actions">
+      <a class="btn-green" id="download" style="display:none" href="#" target="_blank">Download ZIP</a>
+      <a class="btn-navy" href="dashboard.html">Dashboard</a>
+      <a class="btn-gold" id="share" href="#">Share on WhatsApp</a>
+    </div>
+  </div>
+  <script src="config.js"></script><script src="api.js"></script><script src="devices.js"></script><script src="projects.js"></script><script src="app.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get("id");
+    async function refresh() {
+      if (!id) return;
+      try {
+        const res = await window.CodeForgeProjects.getProject(id);
+        const p = res.data;
+        document.getElementById("title").textContent = (p.prompt||"").slice(0,50) || "Project";
+        document.getElementById("meta").textContent = `${p.status} · ${p.progress||0}% · ${p.files||0} files`;
+        document.getElementById("prog").style.width = (p.progress||0) + "%";
+        document.getElementById("log").textContent = `Status: ${p.status}\nProgress: ${p.progress}%\nFiles: ${p.files_generated||p.files||0}\n` + (p.error||"");
+        if (p.zip_link && p.status === "done") {
+          const d = document.getElementById("download");
+          d.style.display = "inline-block";
+          d.href = p.zip_link;
+        }
+        document.getElementById("share").href = window.CodeForgeConfig.whatsappLink("My project: " + location.href);
+      } catch (e) {
+        document.getElementById("log").textContent = e.message;
+      }
+    }
+    document.addEventListener("cf:ready", () => {
+      if (!window.CodeForgeAPI.getToken()) { location.href = "login.html"; return; }
+      refresh();
+      setInterval(refresh, 8000);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Project — CodeForge AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#0A1931; --gold:#FFC107; --white:#FFFFFF; --grey:#F5F5F5; --text:#1a1a1a; --muted:#666; }
+    .cf-dark { --white:#0A1931; --grey:#132743; --text:#f0f0f0; --muted:#aaa; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',system-ui,sans-serif;background:var(--white);color:var(--text);padding-bottom:90px}
+    #cf-topbar{background:#0A1931;color:#fff;position:sticky;top:0;z-index:1000}
+    .cf-top-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+    .cf-logo{color:#fff;text-decoration:none;font-weight:800;font-size:18px;display:flex;align-items:center;gap:6px}
+    .cf-logo-c{background:#FFC107;color:#0A1931;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+    .cf-nav{display:none;gap:18px}.cf-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;font-weight:500;border-bottom:2px solid transparent;padding-bottom:2px}
+    .cf-nav a.active,.cf-nav a:hover{color:#FFC107;border-bottom-color:#FFC107}
+    .cf-top-right{display:flex;align-items:center;gap:12px}
+    .cf-auth-btn{background:#FFC107;color:#0A1931;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}
+    .cf-menu-btn{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+    .cf-mobile-menu{flex-direction:column;background:#132743;padding:12px 16px;gap:10px}
+    .cf-mobile-menu a{color:#fff;text-decoration:none;padding:8px 0}
+    .cf-bell{color:#fff;text-decoration:none;font-size:18px;position:relative}
+    @media(min-width:900px){.cf-nav{display:flex}.cf-menu-btn{display:none}}
+    .cf-float-wa{position:fixed;bottom:24px;left:16px;z-index:900;background:#25D366;color:#fff;padding:12px 18px;border-radius:50px;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 4px 16px rgba(37,211,102,.4)}
+    .cf-float-fb{position:fixed;bottom:24px;right:16px;z-index:900;background:#FFC107;color:#0A1931;padding:12px 18px;border:none;border-radius:50px;font-weight:700;font-size:14px;cursor:pointer}
+    .cf-modal-backdrop{position:fixed;inset:0;background:rgba(10,25,49,.7);display:flex;align-items:center;justify-content:center;z-index:10000;padding:16px}
+    .cf-modal-card{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:400px}
+    .cf-btn-gold{background:#FFC107;color:#0A1931;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer}
+    .cf-btn-navy{background:#0A1931;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer}
+    .wrap{max-width:800px;margin:0 auto;padding:24px 16px}
+    h1{font-size:24px;color:#0A1931;margin-bottom:20px}
+    .cf-dark h1{color:#FFC107}
+    label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--muted)}
+    textarea,select,input[type=range]{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:15px;margin-bottom:16px;background:var(--grey);color:var(--text)}
+    textarea{min-height:100px;resize:vertical}
+    .price-display{background:#0A1931;color:#FFC107;padding:16px 20px;border-radius:12px;font-size:28px;font-weight:800;text-align:center;margin:16px 0}
+    .price-display small{font-size:14px;color:#ccc;font-weight:500}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+    .actions button{flex:1;min-width:140px;padding:14px;border-radius:10px;font-weight:700;font-size:15px;border:none;cursor:pointer}
+    .preview-box{margin-top:24px;border:2px dashed #ccc;border-radius:16px;min-height:200px;padding:16px;background:var(--grey)}
+    .preview-box h3{margin-bottom:10px;font-size:16px}
+    .status{font-size:14px;color:var(--muted);margin-top:8px}
+    .err{color:#FF3B30}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>New Project</h1>
+    <label>Describe your website</label>
+    <textarea id="prompt" placeholder="Build a school website with login, student dashboard, fee payment, admin panel..."></textarea>
+    <label>Language / Stack</label>
+    <select id="language"></select>
+    <label>Number of files: <span id="files-val">100</span></label>
+    <input type="range" id="files" min="10" max="500" step="10" value="100" />
+    <div class="price-display">₦<span id="price">20,000</span> <small>total</small></div>
+    <div class="actions">
+      <button class="cf-btn-gold" id="btn-proto">See Free Prototype</button>
+      <button class="cf-btn-navy" id="btn-pay">Pay & Unlock Full Project</button>
+    </div>
+    <p class="status" id="status"></p>
+    <div class="preview-box" id="preview">
+      <h3>Prototype Preview</h3>
+      <p style="color:var(--muted);font-size:14px;">Click “See Free Prototype” — Claude builds 2 real pages in ~10 seconds.</p>
+    </div>
+  </div>
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="devices.js"></script>
+  <script src="projects.js"></script>
+  <script src="payments.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const promptEl = document.getElementById("prompt");
+    const langEl = document.getElementById("language");
+    const filesEl = document.getElementById("files");
+    const filesVal = document.getElementById("files-val");
+    const priceEl = document.getElementById("price");
+    const statusEl = document.getElementById("status");
+    const preview = document.getElementById("preview");
+
+    // Prefill from home
+    const saved = sessionStorage.getItem("cf_prompt");
+    if (saved) { promptEl.value = saved; sessionStorage.removeItem("cf_prompt"); }
+
+    function updatePrice() {
+      const f = Number(filesEl.value);
+      filesVal.textContent = f;
+      const p = window.CodeForgeConfig.priceForFiles(f);
+      priceEl.textContent = p.toLocaleString();
+    }
+    filesEl.addEventListener("input", updatePrice);
+
+    document.addEventListener("cf:ready", async () => {
+      updatePrice();
+      try {
+        const langs = await fetch("languages.json").then(r => r.json());
+        langEl.innerHTML = langs.map(l => `<option value="${l.id}">${l.name} — ₦${l.pricePerFile}/file</option>`).join("");
+      } catch (_) {
+        langEl.innerHTML = '<option value="javascript">JavaScript</option><option value="nextjs">Next.js</option>';
+      }
+    });
+
+    document.getElementById("btn-proto").onclick = async () => {
+      const prompt = promptEl.value.trim();
+      if (!prompt) { statusEl.textContent = "Please type a prompt"; statusEl.className = "status err"; return; }
+      if (!window.CodeForgeAPI.getToken()) { location.href = "login.html"; return; }
+      statusEl.textContent = "Building free prototype… ~10 seconds";
+      statusEl.className = "status";
+      try {
+        const res = await window.CodeForgeProjects.createPrototype(prompt, langEl.value, 2);
+        statusEl.textContent = "Prototype queued: " + (res.data?.id || "") + ". Worker will finish shortly. Check Dashboard.";
+        preview.innerHTML = `<h3>Prototype Queued</h3><p>ID: ${res.data?.id || "—"}</p><p>Open Dashboard to watch progress or wait for notification.</p>`;
+      } catch (e) {
+        statusEl.textContent = e.message || "Failed";
+        statusEl.className = "status err";
+      }
+    };
+
+    document.getElementById("btn-pay").onclick = async () => {
+      const prompt = promptEl.value.trim();
+      if (!prompt) { statusEl.textContent = "Please type a prompt"; statusEl.className = "status err"; return; }
+      if (!window.CodeForgeAPI.getToken()) { location.href = "login.html"; return; }
+      statusEl.textContent = "Creating project…";
+      try {
+        const files = Number(filesEl.value);
+        const created = await window.CodeForgeProjects.createFull(prompt, langEl.value, files);
+        const projectId = created.data.id;
+        const amount = created.data.price;
+        const user = window.CodeForgeApp.getUser();
+        statusEl.textContent = "Opening Paystack…";
+        await window.CodeForgePayments.pay({
+          email: user?.email || "user@example.com",
+          amount,
+          projectId
+        });
+        statusEl.textContent = "Payment verified! Building full project…";
+        location.href = "project.html?id=" + projectId;
+      } catch (e) {
+        statusEl.textContent = e.message || "Payment failed";
+        statusEl.className = "status err";
+      }
+    };
+  </script>
+</body>
+</html>

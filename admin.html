@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin — CodeForge AI</title>
+  <meta name="robots" content="noindex,nofollow"/>
+  <style>
+    body{font-family:system-ui,sans-serif;background:#0A1931;color:#fff;margin:0;padding:0}
+    header{padding:16px 20px;background:#132743;display:flex;justify-content:space-between;align-items:center}
+    h1{font-size:18px;margin:0;color:#FFC107}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;background:#132743}
+    .tabs button{background:#0A1931;color:#fff;border:1px solid #333;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px}
+    .tabs button.active{background:#FFC107;color:#0A1931;font-weight:700}
+    main{padding:16px;max-width:1100px;margin:0 auto}
+    table{width:100%;border-collapse:collapse;font-size:13px;background:#132743;border-radius:12px;overflow:hidden}
+    th,td{padding:10px;text-align:left;border-bottom:1px solid #1e3a5f}
+    th{color:#FFC107}
+    .card{background:#132743;border-radius:12px;padding:16px;margin-bottom:12px}
+    .err{color:#FF3B30}.ok{color:#25D366}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CodeForge Admin</h1>
+    <span id="who"></span>
+  </header>
+  <div class="tabs" id="tabs">
+    <button data-t="users" class="active">Users</button>
+    <button data-t="payments">Payments</button>
+    <button data-t="projects">Projects</button>
+    <button data-t="feedback">Feedback</button>
+    <button data-t="devices">Devices</button>
+    <button data-t="waitlist">Waitlist</button>
+    <button data-t="activity">Activity</button>
+    <button data-t="test">Test Connections</button>
+  </div>
+  <main id="main">Loading…</main>
+  <script src="config.js"></script><script src="api.js"></script><script src="admin.js"></script>
+  <script>
+    async function load(tab) {
+      const main = document.getElementById("main");
+      main.innerHTML = "Loading…";
+      try {
+        await window.CodeForgeAdmin.requireAdmin();
+        let res;
+        if (tab === "users") res = await window.CodeForgeAdmin.getUsers();
+        else if (tab === "payments") res = await window.CodeForgeAdmin.getPayments();
+        else if (tab === "projects") res = await window.CodeForgeAdmin.getProjects();
+        else if (tab === "feedback") res = await window.CodeForgeAdmin.getFeedback();
+        else if (tab === "devices") res = await window.CodeForgeAdmin.getDevices();
+        else if (tab === "waitlist") res = await window.CodeForgeAdmin.getWaitlist();
+        else if (tab === "activity") res = await window.CodeForgeAdmin.getActivity();
+        else if (tab === "test") {
+          res = await window.CodeForgeAdmin.testConnections();
+          main.innerHTML = "<div class='card'>" + Object.entries(res.data||{}).map(([k,v])=>`<div>${k}: <span class="${v?"ok":"err"}">${v?"GREEN":"RED"}</span></div>`).join("") + "</div>";
+          return;
+        }
+        const rows = res.data || [];
+        if (!rows.length) { main.innerHTML = "<p>No data</p>"; return; }
+        const keys = Object.keys(rows[0]).slice(0, 8);
+        main.innerHTML = `<table><thead><tr>${keys.map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>${
+          rows.slice(0,100).map(r=>`<tr>${keys.map(k=>`<td>${String(r[k]??"").slice(0,40)}</td>`).join("")}</tr>`).join("")
+        }</tbody></table>`;
+      } catch (e) {
+        main.innerHTML = `<p class="err">${e.message}</p><p>Login with ADMIN_GMAIL account first.</p>`;
+      }
+    }
+    document.getElementById("tabs").onclick = (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+      e.target.classList.add("active");
+      load(e.target.dataset.t);
+    };
+    // boot
+    (async () => {
+      try {
+        const u = await window.CodeForgeAPI.getUser();
+        document.getElementById("who").textContent = u.data?.email || "";
+      } catch(_){}
+      load("users");
+    })();
+  </script>
+</body>
+</html>

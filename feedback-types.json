@@ -1,0 +1,6 @@
+[
+  {"id":"bug","name":"Bug","color":"#FF3B30","description":"Something is broken"},
+  {"id":"idea","name":"Idea","color":"#FFC107","description":"New feature idea"},
+  {"id":"complaint","name":"Complaint","color":"#FF9500","description":"Not happy with something"},
+  {"id":"praise","name":"Praise","color":"#25D366","description":"I love it"}
+]

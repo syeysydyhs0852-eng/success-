@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Pricing — CodeForge AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0A1931;--gold:#FFC107;--white:#FFF;--grey:#F5F5F5;--text:#1a1a1a;--muted:#666}
+    .cf-dark{--white:#0A1931;--grey:#132743;--text:#f0f0f0;--muted:#aaa}
+    *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--white);color:var(--text);padding-bottom:90px}
+    #cf-topbar{background:#0A1931;color:#fff;position:sticky;top:0;z-index:1000}
+    .cf-top-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+    .cf-logo{color:#fff;text-decoration:none;font-weight:800;font-size:18px;display:flex;align-items:center;gap:6px}
+    .cf-logo-c{background:#FFC107;color:#0A1931;width:28px;height:28px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+    .cf-nav{display:none;gap:18px}.cf-nav a{color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;font-weight:500;border-bottom:2px solid transparent}
+    .cf-nav a.active,.cf-nav a:hover{color:#FFC107;border-bottom-color:#FFC107}
+    .cf-top-right{display:flex;align-items:center;gap:12px}
+    .cf-auth-btn{background:#FFC107;color:#0A1931;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px}
+    .cf-menu-btn{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+    .cf-mobile-menu{flex-direction:column;background:#132743;padding:12px 16px;gap:10px}.cf-mobile-menu a{color:#fff;text-decoration:none}
+    @media(min-width:900px){.cf-nav{display:flex}.cf-menu-btn{display:none}}
+    .cf-float-wa{position:fixed;bottom:24px;left:16px;z-index:900;background:#25D366;color:#fff;padding:12px 18px;border-radius:50px;text-decoration:none;font-weight:700;font-size:14px}
+    .cf-float-fb{position:fixed;bottom:24px;right:16px;z-index:900;background:#FFC107;color:#0A1931;padding:12px 18px;border:none;border-radius:50px;font-weight:700;cursor:pointer}
+    .wrap{max-width:1000px;margin:0 auto;padding:32px 16px}
+    h1{text-align:center;font-size:28px;color:#0A1931;margin-bottom:8px}.cf-dark h1{color:#FFC107}
+    .sub{text-align:center;color:var(--muted);margin-bottom:32px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    .card{background:var(--grey);border-radius:16px;padding:28px;box-shadow:0 4px 12px rgba(0,0,0,.06);text-align:center}
+    .card h2{font-size:18px;margin-bottom:8px}.card .price{font-size:32px;font-weight:800;color:#FFC107;background:#0A1931;display:inline-block;padding:8px 20px;border-radius:10px;margin:12px 0}
+    .card ul{list-style:none;text-align:left;margin:16px 0;font-size:14px;color:var(--muted)}.card ul li{padding:6px 0}
+    .card a{display:inline-block;background:#0A1931;color:#fff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Simple Pricing</h1>
+    <p class="sub">Pay only for the files you need. No hidden fees.</p>
+    <div class="grid">
+      <div class="card">
+        <h2>Per File</h2>
+        <div class="price">₦200</div>
+        <ul><li>Any language</li><li>Auto-clean + auto-correct</li><li>Full ZIP download</li></ul>
+        <a href="new-project.html">Start Building</a>
+      </div>
+      <div class="card">
+        <h2>100 Files Pack</h2>
+        <div class="price">₦20,000</div>
+        <ul><li>Typical full website</li><li>~10 minutes build</li><li>Free prototype first</li></ul>
+        <a href="new-project.html">Start Building</a>
+      </div>
+      <div class="card">
+        <h2>Per Part / Section</h2>
+        <div class="price">₦5,000</div>
+        <ul><li>Single major section</li><li>Good for small sites</li><li>Continue later anytime</li></ul>
+        <a href="new-project.html">Start Building</a>
+      </div>
+    </div>
+  </div>
+  <script src="config.js"></script><script src="api.js"></script><script src="devices.js"></script><script src="app.js"></script>
+</body>
+</html>

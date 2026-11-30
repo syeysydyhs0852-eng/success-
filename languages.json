@@ -1,0 +1,50 @@
+[
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "pricePerFile": 200,
+    "icon": "JS",
+    "description": "Vanilla JS + HTML/CSS — Fast & light",
+    "example": "School website with login and dashboard"
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "pricePerFile": 200,
+    "icon": "NX",
+    "description": "Best for school, shop, business — Full stack ready",
+    "example": "Modern school portal with auth"
+  },
+  {
+    "id": "react",
+    "name": "React",
+    "pricePerFile": 200,
+    "icon": "RE",
+    "description": "Component based — Interactive UIs",
+    "example": "Shop with cart and payment"
+  },
+  {
+    "id": "htmlcss",
+    "name": "HTML/CSS",
+    "pricePerFile": 150,
+    "icon": "HC",
+    "description": "Pure static — Super fast, no build step",
+    "example": "Church or portfolio site"
+  },
+  {
+    "id": "python",
+    "name": "Python (Flask/Django)",
+    "pricePerFile": 220,
+    "icon": "PY",
+    "description": "Backend heavy — Forms, admin, database",
+    "example": "Hospital management system"
+  },
+  {
+    "id": "php",
+    "name": "PHP",
+    "pricePerFile": 180,
+    "icon": "PH",
+    "description": "Classic web — Easy hosting in Nigeria",
+    "example": "Real estate listing site"
+  }
+]

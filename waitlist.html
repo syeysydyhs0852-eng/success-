@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Waitlist — CodeForge AI</title>
+  <style>
+    body{font-family:system-ui,sans-serif;background:#F5F5F5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .card{background:#fff;border-radius:20px;padding:36px;max-width:400px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+    h1{color:#0A1931;margin-bottom:8px}p{color:#666;font-size:14px;margin-bottom:20px}
+    input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:12px;font-size:15px}
+    button{width:100%;padding:14px;background:#FFC107;color:#0A1931;border:none;border-radius:10px;font-weight:700;cursor:pointer}
+    .ok{color:#25D366;font-size:14px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Join Waitlist</h1>
+    <p>We’ll email you when CodeForge AI opens in your country.</p>
+    <input type="email" id="email" placeholder="Your Gmail"/>
+    <select id="country"><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>United Kingdom</option><option>United States</option><option>Other</option></select>
+    <button id="join">Join Waitlist</button>
+    <p class="ok" id="msg"></p>
+  </div>
+  <script src="api.js"></script>
+  <script>
+    document.getElementById("join").onclick = async () => {
+      const email = document.getElementById("email").value.trim();
+      const country = document.getElementById("country").value;
+      if (!email) return;
+      try {
+        await window.CodeForgeAPI.joinWaitlist(email, country);
+        document.getElementById("msg").textContent = "You’re on the list. We’ll email you.";
+      } catch (e) {
+        document.getElementById("msg").textContent = e.message || "Failed";
+      }
+    };
+  </script>
+</body>
+</html>

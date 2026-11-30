@@ -1,0 +1,7 @@
+{
+  "allowed": ["NG"],
+  "messages": {
+    "NG": "Welcome to CodeForge AI",
+    "default": "Sorry, CodeForge AI is available in Nigeria only for now. Join the waitlist."
+  }
+}

@@ -1,0 +1,10 @@
+[
+  {"q":"How long does it take?","a":"Prototype is ready in about 10 seconds. Full project (100 files) is usually ready in 8–12 minutes."},
+  {"q":"How do I pay?","a":"Paystack supports Card, Bank Transfer, USSD and Verve. Real Nigerian banks only."},
+  {"q":"Is there a free trial?","a":"Yes. You get 1 free live prototype per day per Gmail. See real pages before you pay."},
+  {"q":"Can I get a refund?","a":"Yes if generation fails. Refund goes back to the same card/bank within 24 hours. No refund after successful download of a working project."},
+  {"q":"Is it Nigeria only?","a":"Yes for now. We check IP, phone (+234) and payment method. Other countries can join the waitlist."},
+  {"q":"Do I need to know code?","a":"No. The system auto-cleans, auto-corrects and tests every file before delivery."},
+  {"q":"How do I contact support?","a":"Click the green WhatsApp button on any page. It opens a chat to our live number."},
+  {"q":"Can I add more files later?","a":"Yes. Use Continue For More Files on your project page. You only pay for the extra files."}
+]

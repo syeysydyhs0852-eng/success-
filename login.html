@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Login — CodeForge AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0A1931;--gold:#FFC107}
+    *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:#F5F5F5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .card{background:#fff;border-radius:20px;padding:36px 28px;width:100%;max-width:400px;box-shadow:0 12px 40px rgba(0,0,0,.1);text-align:center}
+    .logo{font-weight:800;font-size:22px;color:#0A1931;margin-bottom:8px}
+    .logo span{background:#FFC107;color:#0A1931;padding:2px 8px;border-radius:6px}
+    p{color:#666;font-size:14px;margin-bottom:24px}
+    .google-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;background:#fff;font-weight:600;font-size:15px;cursor:pointer;margin-bottom:16px}
+    .divider{color:#aaa;font-size:13px;margin:16px 0}
+    input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-bottom:12px;font-size:15px;font-family:inherit}
+    .btn{width:100%;padding:14px;background:#0A1931;color:#fff;border:none;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer}
+    .err{color:#FF3B30;font-size:13px;margin-top:10px}
+    a{color:#0A1931;font-size:13px}
+  </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <div class="card">
+    <div class="logo"><span>C</span> CodeForge AI</div>
+    <p>Login with Google or your password. Chrome can save it for next time.</p>
+    <button class="google-btn" id="google-btn">Continue with Google</button>
+    <div class="divider">or</div>
+    <input type="email" id="email" placeholder="Gmail" />
+    <input type="password" id="password" placeholder="Your password (8+ chars)" />
+    <button class="btn" id="login-btn">Login</button>
+    <p class="err" id="err"></p>
+    <p style="margin-top:16px"><a href="index.html">← Back home</a></p>
+  </div>
+  <script src="config.js"></script><script src="api.js"></script>
+  <script>
+    document.getElementById("google-btn").onclick = async () => {
+      const cfg = await window.CodeForgeConfig.load();
+      const clientId = cfg.googleClientId;
+      if (!clientId || clientId.includes("xxxx")) {
+        document.getElementById("err").textContent = "Google Client ID not set in config.json yet.";
+        return;
+      }
+      // In production use Google Identity Services properly.
+      // For now show instruction.
+      document.getElementById("err").textContent = "Configure GOOGLE_CLIENT_ID and use Google GIS button. Password login works once user is created.";
+    };
+    document.getElementById("login-btn").onclick = async () => {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const err = document.getElementById("err");
+      if (!email || !password) { err.textContent = "Email and password required"; return; }
+      try {
+        await window.CodeForgeAPI.loginPassword(email, password);
+        location.href = "dashboard.html";
+      } catch (e) {
+        err.textContent = e.message || "Login failed";
+      }
+    };
+  </script>
+</body>
+</html>
